@@ -1,0 +1,72 @@
+h1 {
+	width: 100px;
+	height: 36px;
+	color: #35424A;
+	font-weight: 700;
+	font-size: 26px;
+	text-align: left;
+}
+
+p{
+  height: 30px;
+  color: #989EB1;
+  font-weight: 400;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.a-1 button{
+  font-size: 14px;
+  text-decoration: none;
+  color: #989EB1;
+  text-align: left;
+  background-color: transparent; 
+  border: none; 
+  padding: 0;
+  cursor: pointer;
+}
+
+.a-1{
+  color: #989EB1;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.a-2{
+  //color: #3dc2ff;
+  color: #015796;
+  text-decoration: none;
+  text-align: right;
+}
+
+
+.center {
+  margin: auto;
+  width: 30%; 
+  max-width: 90%; 
+}
+
+
+ion-input {
+  margin-bottom: 3%; 
+}
+
+ion-button {
+    display: block;
+    margin: 3% auto; 
+    margin-top: 5%; 
+    width: 90%;
+}
+
+/* Media query pentru ecrane mici (telefoane) */
+@media screen and (max-width: 768px) {
+  .center {
+    width: 90%; 
+  }
+
+  ion-button {
+    width: 100%;
+  }
+}

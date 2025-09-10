@@ -1,0 +1,22 @@
+<div class="center">
+  <ion-text>
+    <h1>Currency</h1>
+    <p>Please select the currency in which you would like to save the data in the app.</p>
+  </ion-text>
+  
+  <br><br>
+  <ion-item lines="none">
+    <img [src]="baseFlagURL" style="height: 20px; margin-right: 10px;">
+    <ion-label>{{ base }}</ion-label>
+  </ion-item><br>
+
+
+  <ion-select label="Select Currency" label-placement="floating" fill="outline" (ionChange)="selectCurrency($event)" toggleIcon="chevron-forward">
+    <ion-select-option *ngFor="let currency of currencies" [value]="currency.code">
+      {{ currency.code }}
+    </ion-select-option>
+  </ion-select>
+
+  <br>
+  <ion-button mode="ios" color="secondary" (click)="goToNextPage()">Next</ion-button>
+</div>

@@ -1,0 +1,77 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      My Profile
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+  
+<ion-content>
+  <ion-card class="ion-card-profile">
+    <br><br>
+    <ion-icon name="person-circle-sharp" class="ion-icon-profile"></ion-icon>
+    <ion-card-content>Hello, <br> <a>{{ userName }}</a>  </ion-card-content>
+  </ion-card>
+
+
+  <ion-card color="secondary" (click)="navigateToAnotherPage('tabs/tab3')">
+    <ion-card-header>
+      <ion-card-title>Income</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>{{ totalIncome }} {{ currencyName }}</ion-card-content><br>
+  </ion-card>
+
+  <ion-card (click)="navigateToAnotherPage('tabs/tab3')"> 
+    <ion-card-header>
+      <ion-card-title color="secondary">Expenses</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>{{totalExpenses}} {{ currencyName }}</ion-card-content><br>
+  </ion-card>
+
+  <ion-card color="secondary">
+    <ion-card-header>
+      <ion-card-title>Budget</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>{{totalIncome - totalExpenses}} {{ currencyName }}</ion-card-content><br>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header (click)="navigateToAnotherPage('notes')">
+      <ion-card-title color="secondary">{{ currentMonth }} Notes</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list lines="none">
+        <ion-item *ngFor="let note of notes">
+          <ion-checkbox 
+            [(ngModel)]="note.checked" 
+            (ionChange)="checkboxChanged(note)"
+            color="secondary" 
+            labelPlacement="end">
+            <ion-label color="medium">{{ note.text }} <br> {{ note.date }}</ion-label>
+          </ion-checkbox>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  
+  <ion-card>
+    <ion-list>
+      <ion-item lines="none">
+        <ion-toggle color="secondary" [(ngModel)]="themeToggle" (ionChange)="toggleChange()">
+          <ion-label color="medium">Dark Mode</ion-label></ion-toggle>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+  
+  <ion-card>
+    <ion-list class="activ">
+      <ion-item lines="none" (click)="logout()">
+        <ion-label color="medium">Log out</ion-label>
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+</ion-content> 
+

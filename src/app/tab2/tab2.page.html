@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+    <ion-title>Display expenses</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="centered"><br>
+
+  <div class="centered">
+    <ion-datetime color="secondary" presentation="date" (ionChange)="getExpensesForDate($event)"></ion-datetime>
+  </div><br>
+  
+
+  <div class="custom-list" *ngIf="filteredExpenses.length === 0">
+    <ion-list lines="none">
+      <ion-item> There are no expenses for the selected date.</ion-item>
+    </ion-list>
+  </div>
+
+  <div class="custom-list">
+  <ion-list lines="none" *ngIf="filteredExpenses.length > 0"><br>
+    <ion-title color="secondary">Display expenses</ion-title><br>
+    <ion-item *ngFor="let expense of filteredExpenses">
+      <ion-label>{{ expense.name }}: &nbsp;&nbsp;    {{ expense.value }}  {{currencyName}}</ion-label>
+    </ion-item>
+  </ion-list></div>
+  
+</ion-content>

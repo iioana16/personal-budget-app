@@ -1,0 +1,55 @@
+   <ion-header>
+    <ion-toolbar color="secondary">
+      <ion-title>
+        Budget analysis
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+  
+  <ion-content>
+
+  <br><div class="centered"><ion-button color="secondary" (click)="savePDF()">Export to PDF</ion-button></div>
+  <a class="centered">To export expenses for this month to a PDF file.</a><br>
+
+  <div class="chart-container">
+    <div class="card-column">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>Amount Spent in this Year</ion-card-subtitle>
+          <ion-card-title color="secondary">Expenses by Category</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <canvas #barChart></canvas>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  
+    <div class="card-column">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>Fixed Amount Spent per Month</ion-card-subtitle>
+          <ion-card-title color="secondary">Expenses by Category</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <canvas #barChart1></canvas>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="card-column">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>Nofixed Amount Spent per Month</ion-card-subtitle>
+          <ion-card-title color="secondary">Expenses by Category</ion-card-title>
+        </ion-card-header>
+        <ion-card-content class="centered">
+          <ion-datetime color="secondary" presentation="month-year" [(ngModel)]="selectedDate" (ionChange)="createChart()"></ion-datetime>
+        </ion-card-content>
+        <ion-card-content>
+          <canvas #pieChart></canvas>
+        </ion-card-content><br>
+      </ion-card>
+    </div>
+
+  </div>
+  </ion-content>

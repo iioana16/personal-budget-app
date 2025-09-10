@@ -1,0 +1,27 @@
+<div class="center">
+  <h1><b>Fixed Income</b></h1>
+  <p>This will be added every month. <br> Add just one for now.</p> <br><br>
+
+
+  <ion-input 
+    color="secondary"
+    label="Name"
+    labelPlacement="floating"
+    type="text" 
+    helperText=" "
+    [(ngModel)]="fixedIncome.name"
+  ></ion-input>
+
+  
+  <ion-input 
+    color="secondary"
+    label="Value"
+    labelPlacement="floating"
+    helperText=" "
+    type="text"
+    [(ngModel)]="fixedIncome.value"
+  ></ion-input><br><br>
+
+  <ion-button mode="ios" color="secondary" (click)="addFixedIncome()">Next</ion-button>
+
+</div>

@@ -1,0 +1,35 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar  color="secondary">
+    <ion-buttons slot="start" (click)="navigateToAnotherPage()">
+      <ion-back-button default-href="profile.html"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Notes</ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button color="light" (click)="addNote()">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <br>
+  <ion-list-header color="secondary"><b>{{currentMonth}}</b></ion-list-header>
+    <ion-list [inset]="true" *ngFor="let note of notesMonth">
+      <ion-item [button]="true" (click)="deleteNote(note)"> 
+        <ion-label slot="start" color="medium">{{ note.text }}</ion-label><br>
+        <ion-label slot="end">{{ note.date }}</ion-label>
+      </ion-item>
+    </ion-list>
+
+  <br>
+  <ion-list-header color="secondary"><b>All</b></ion-list-header>
+    <ion-list [inset]="true" *ngFor="let note of notes">
+      <ion-item [button]="true" (click)="deleteNote(note)"> 
+        <ion-label slot="start" color="medium">{{ note.text }}</ion-label><br>
+        <ion-label slot="end">{{ note.date }}</ion-label>
+      </ion-item>
+    </ion-list>
+  
+</ion-content>

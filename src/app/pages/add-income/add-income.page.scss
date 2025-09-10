@@ -1,0 +1,53 @@
+h1 {
+	height: 36px;
+	color: #35424A;
+	font-weight: 700;
+	font-size: 26px;
+	text-align: left;
+}
+
+p{
+  height: 30px;
+  color: #989EB1;
+  font-weight: 400;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.center {
+  margin: auto;
+  width: 30%; 
+  max-width: 90%;
+}
+
+ion-input {
+  margin-bottom: 3%; /* spațiul între input-uri */
+  //color: #00C8F8;
+}
+
+ion-button {
+  display: block;
+  margin: 3% auto; /* spațiul între ultimul input și buton */
+  margin-top: 5%; /* spațiul între ultimul input și buton */
+  width: 90%; /* lățimea butonului pentru a se potrivi mai bine */
+}
+
+.background{
+  // --background: #42bffd;
+  width: 100%;
+  height: 100vh;
+  // background: #44c1ff;
+} 
+
+  /* Media query pentru ecrane mici (telefoane) */
+@media screen and (max-width: 768px) {
+
+  .center {
+    width: 90%; /* Lățimea redusă pentru a se potrivi mai bine pe dispozitivele mici */
+  }
+
+  ion-button {
+    width: 100%; /* Butonul ocupă întreaga lățime disponibilă */
+  }
+}

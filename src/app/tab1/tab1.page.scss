@@ -1,0 +1,25 @@
+a{
+  color: #b3b3b3;
+}
+
+.centered {
+  display: flex;
+  justify-content: center;
+}
+
+.chart-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+.card-column {
+  width: calc(50% - 20px); 
+  margin-bottom: 20px;
+}
+
+@media screen and (max-width: 767px) {
+  .card-column {
+    width: calc(100% - 20px);
+  }
+}

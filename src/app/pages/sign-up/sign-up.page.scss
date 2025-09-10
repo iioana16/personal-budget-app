@@ -1,0 +1,51 @@
+h1 {
+	width: 100px;
+	height: 36px;
+	color: #35424A;
+	font-weight: 700;
+	font-size: 26px;
+	text-align: left;
+}
+
+p {
+  margin: 4% auto;
+	width: 244px;
+	height: 35px;
+	color: #989EB1;
+	font-weight: 100;
+	font-size: 16px;
+	text-align: center;
+}
+
+a{
+  //color: #3dc2ff;
+  color: #015796;
+  text-decoration: none;
+}
+
+.center {
+  margin: auto;
+  width: 30%; 
+  max-width: 90%;
+}
+
+ion-input {
+  margin-bottom: 3%; //spatiu dintre input
+}
+
+ion-button {
+  display: block;
+  margin: 3% auto; 
+  margin-top: 5%; 
+  width: 90%;
+}
+
+@media screen and (max-width: 768px) {
+  .center {
+    width: 90%; 
+  }
+
+  ion-button {
+    width: 100%; 
+  }
+}

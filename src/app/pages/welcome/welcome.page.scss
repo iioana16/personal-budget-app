@@ -1,0 +1,75 @@
+.Parent{
+	padding-bottom: 50px;
+	width: auto;
+	height:100%;
+	display: flex;
+	justify-content: center;
+	flex-direction: column;
+	position: relative;
+	background-color: #015796;
+}
+
+.title{
+	margin: 10px;
+	text-align: center;
+	padding-bottom: 5px;
+  	font-weight: 700;
+	position: relative; 
+	z-index: 2; 
+}
+
+.welcome{
+	font-size: 48px;
+	color: #2a353c;
+}
+
+.paragraph{
+	color:  #e6e6e6;
+	font-size: 20px;
+}
+ 
+.buttons{
+	margin: 7px;
+	//padding-top: 10px;
+	text-align: center;
+}
+
+.img{
+	text-align: center;
+	padding-bottom: 250px;
+	position: relative; 
+	z-index: 0; 
+}
+	
+.fundal-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.8;
+  animation-name: fadeInOut;
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+ion-content {
+	margin: 0;
+	padding: 0;
+}
+
+ion-button {
+	display: block;
+	margin: 3% auto;
+	margin-top: 5%;
+	width: 25%;
+}
+
+@media screen and (max-width: 768px) {
+	ion-button {
+	  width: 85%;
+	}
+  }

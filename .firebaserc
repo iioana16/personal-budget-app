@@ -1,0 +1,14 @@
+{
+  "targets": {
+    "licenta-74a63": {
+      "hosting": {
+        "app": [
+          "licenta-74a63"
+        ]
+      }
+    }
+  },
+  "projects": {
+    "default": "licenta-74a63"
+  }
+}

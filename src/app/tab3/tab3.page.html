@@ -1,0 +1,121 @@
+<ion-content><br><br>
+
+  <ion-segment color="secondary" value="expenses" [(ngModel)]="segment" (ionChange)="changeSegment($event)">
+
+    <ion-segment-button value="expenses">
+      <ion-label>EXPENSES</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="income">
+      <ion-label>INCOME</ion-label>
+    </ion-segment-button>
+
+  </ion-segment>
+
+
+
+
+    <ng-container *ngIf="segment === 'expenses'"><br>
+      <ion-grid [fixed]="true">
+        <ion-row>
+         
+          <ion-list-header>Static Categories</ion-list-header>
+          <ion-col size="4" *ngFor="let category of staticCategories">
+            <ion-card class="category-card" (click)="openModal(category)">
+              <ion-card-header><br>
+                <ion-card-subtitle>{{ category }}</ion-card-subtitle>
+              </ion-card-header>
+              <ion-card-content>
+                {{ categoryTotals[category]?.totalFixed + categoryTotals[category]?.totalNofixed }} {{currencyName}}
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
+
+        <ion-row>
+          <ion-list-header>New Categories</ion-list-header>
+
+          <ion-col size="4" *ngFor="let category of dynamicCategories">
+            <ion-card class="category-card">
+              <ion-card-header>
+                <ion-card-title class="ion-text-end">
+                  <ion-icon name="close-outline" 
+                            (click)="deleteCategory(category)" 
+                            color="light"
+                            style="font-size: 26px">
+                  </ion-icon>
+                </ion-card-title>
+                
+                <ion-card-subtitle (click)="openModal(category)">{{ category }}</ion-card-subtitle>
+              </ion-card-header>
+              <ion-card-content (click)="openModal(category)">
+                {{ categoryTotals[category]?.totalFixed + categoryTotals[category]?.totalNofixed }} {{currencyName}}
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          
+          <ion-col size="4">
+            <ion-card class="category-card" (click)="addNewCategory()">
+              <ion-card-content><br><br>
+                <ion-icon name="add-sharp" color="light"></ion-icon>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+        </ion-row>
+      </ion-grid>
+    </ng-container>  
+
+
+
+
+    <ng-container *ngIf="segment === 'income'"><br>
+      <ion-grid [fixed]="true">
+        <ion-row>
+         
+          <ion-list-header>Fixed Income</ion-list-header>
+    
+          <ion-col size="4" *ngFor="let income of fixedIncomeData$ | async">
+            <ion-card class="category-card" (click)="showOptions(income,'fixed')">
+              <ion-card-header><br>
+                <ion-card-subtitle>{{ income.name }}</ion-card-subtitle>
+              </ion-card-header>
+              <ion-card-content>{{ income.value }} {{currencyName}}</ion-card-content>
+            </ion-card>
+          </ion-col>
+          
+          <ion-col size="4">
+            <ion-card class="category-card" (click)="addIncome('fixed')">
+              <ion-card-content><br><br>
+                <ion-icon name="add-sharp" color="light"></ion-icon>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+
+          <ion-list-header>{{ currentMonth }} Income</ion-list-header>
+    
+          <ion-col size="4" *ngFor="let income of nofixedIncomeData$ | async">
+            <ion-card class="income-card" (click)="showOptions(income,'nofixed')">
+              <ion-card-header><br>
+                <ion-card-subtitle>{{ income.name }}</ion-card-subtitle>
+              </ion-card-header>
+              <ion-card-content>{{ income.value }} {{currencyName}}</ion-card-content>
+            </ion-card>
+          </ion-col>
+          
+          <ion-col size="4">
+            <ion-card class="income-card" (click)="addIncome('nofixed')">
+              <ion-card-content><br><br>
+                <ion-icon name="add-sharp" color="light"></ion-icon>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+        </ion-row>
+      </ion-grid>
+    </ng-container>
+
+
+</ion-content>

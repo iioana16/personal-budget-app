@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ category }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismissModal()">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content><br>
+ 
+  <ion-list-header><b>Limit</b></ion-list-header>
+    <ion-list [inset]="true">
+      <ion-item *ngIf="categoryLimit !== 0">
+        <ion-label>{{ categoryLimit }} {{currencyName}}</ion-label>
+        <ion-buttons slot="end">
+          <ion-button color="secondary" (click)="editLimit()">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button color="danger" (click)="deleteLimit()">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-item>
+      
+      <ion-item *ngIf="categoryLimit === 0">
+        <ion-label>No limit</ion-label>
+          <ion-button slot="end" color="secondary" (click)="addLimit()">
+            <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+          </ion-button>
+      </ion-item>
+    </ion-list>
+
+  <ion-list-header><b>Fixed Expenses</b>: &nbsp;<a>{{totalFixedValue}} {{currencyName}}</a> </ion-list-header>
+    <ion-list [inset]="true">
+
+      <ion-item *ngFor="let item of fixedItems">
+        <ion-label>{{ item.name }}: {{ item.value }} {{currencyName}}</ion-label>
+        <ion-buttons slot="end">
+          <ion-button color="secondary" (click)="editItem(item,'fixed')">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button color="danger" (click)="deleteItem(item,'fixed')">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-item>
+      
+
+      <ion-item color="secondary" (click)="addNewItem('fixed')" class="custom">
+        <ion-icon name="add-outline"></ion-icon>
+        Add new
+      </ion-item>
+           
+    </ion-list>
+
+    <ion-list-header><b>Expense</b>: &nbsp;<a>{{totalNoFixedValue}} {{currencyName}}</a></ion-list-header>
+    <ion-list [inset]="true">
+
+      <ion-item *ngFor="let item of nofixedItems">
+        <ion-label>{{ item.name }}: {{ item.value }} {{currencyName}}</ion-label>
+        <ion-buttons slot="end">
+          <ion-button color="secondary" (click)="editItem(item,'nofixed')">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button color="danger" (click)="deleteItem(item,'nofixed')">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-item>
+
+      <ion-item color="secondary" (click)="addNewItem('nofixed')" class="custom">
+        <ion-icon name="add-outline"></ion-icon>
+        Add new
+      </ion-item>
+      
+
+    </ion-list>
+
+</ion-content>

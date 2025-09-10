@@ -1,0 +1,44 @@
+div{
+  background-color:#0163aa;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; 
+}
+
+.ion-card-principal {
+  width: 90%;
+  max-width: 480px;
+  height: 350px;
+  text-align: center;
+}
+
+.ion-card-currency{
+  --background: #000;
+}
+
+ion-card-title {
+  text-align: center; 
+  color: #0163aa;
+}
+
+.input-left {
+  text-align: right;
+  font-size: 2rem;
+}
+
+ion-icon{
+  cursor: pointer;
+}
+
+h2{
+  text-align: center;
+  color: #0163aa;
+}
+
+p{
+  text-align: center;
+}

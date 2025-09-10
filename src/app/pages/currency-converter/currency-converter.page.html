@@ -1,0 +1,45 @@
+<div class="center">
+  <ion-card class="ion-card-principal">
+    <ion-card-header>
+      <ion-card-title><h1>CURRENCY CONVERTER</h1></ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-card>
+        <ion-item lines="none">
+          <img [src]="getImageURL(base)" style="height: 20px; margin-right: 10px;">
+  
+          <ion-select [(ngModel)]="base" (ionChange)="fetchExchangeRate()">
+            <ion-select-option *ngFor="let currency of currencies" [value]="currency.code">
+              {{ currency.code }}
+            </ion-select-option>
+          </ion-select>
+  
+          <ion-input type="number" [(ngModel)]="baseValue" (ionChange)="convertInput()" class="input-left"></ion-input>
+        </ion-item>
+      </ion-card>
+
+      <ion-icon color="secondary" size="large" name="swap-vertical" (click)="switchPair()"></ion-icon>
+
+      <ion-card class="ion-card-currency">
+        <ion-item lines="none">
+          <img [src]="getImageURL(target)" style="height: 20px; margin-right: 10px;">
+  
+          <ion-select [(ngModel)]="target" (ionChange)="fetchExchangeRate()">
+            <ion-select-option *ngFor="let currency of currencies" [value]="currency.code">
+              {{ currency.code }}
+            </ion-select-option>
+          </ion-select>
+  
+          <ion-input type="number" [(ngModel)]="targetValue" [readonly]="true" class="input-left"></ion-input>
+        </ion-item>
+      </ion-card>
+
+      <br>
+      <p>EXCHANGE RATE</p>
+      <h2>{{ base }} 1 = {{ rate | number:'1.4-4' }} {{ target }}</h2>
+
+    </ion-card-content>
+  </ion-card>
+</div>

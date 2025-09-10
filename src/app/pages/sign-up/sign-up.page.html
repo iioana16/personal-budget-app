@@ -1,0 +1,69 @@
+<div class="center">
+  <h1><b>Sign Up</b></h1><br>
+
+  
+  <ion-input
+    color="secondary"
+    type="text"
+    label="First name"
+    label-placement="floating"
+    name="firstName"
+    helperText="  "
+    required class="custom-input"
+    [(ngModel)]="firstName" 
+  ></ion-input>
+
+
+  <ion-input
+    color="secondary"
+    type="text"
+    label="Last name"
+    labelPlacement="floating"
+    name="lastName"
+    helperText="  "
+    required class="custom-input"
+    [(ngModel)]="lastName"
+  ></ion-input>
+
+
+  <ion-input
+    color="secondary"
+    type="email"
+    label="Email"
+    labelPlacement="floating"
+    helperText="Enter a valid email"
+    errorText="Invalid email"
+    name="email"
+    required class="custom-input"
+    [(ngModel)]="email" 
+  ></ion-input>
+
+
+  <ion-input
+    color="secondary"
+    label="Password" 
+    label-placement="floating" 
+    type="{{ showPassword ? 'text' : 'password' }}"
+    name="password"
+    helperText="ex: P@ssw0rd"
+    required class="custom-input"
+    [(ngModel)]="password"
+  ></ion-input>
+
+
+  <ion-input
+    color="secondary"
+    label="Repeat Password" 
+    label-placement="floating" 
+    type="{{ showPassword ? 'text' : 'password' }}"
+    name="repeatPassword"
+    helperText="  "
+    required class="custom-input"
+    [(ngModel)]="repeatPassword"
+  ></ion-input><br>
+
+  <ion-button mode="ios" (click)="signUp()" color="secondary">Sign Up</ion-button>
+
+  <p>Have an Account? <a href="./sign-in">Sign In</a> </p>
+
+</div>
