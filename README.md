@@ -1,7 +1,7 @@
 # 💰 Personal Budget Management App
 
 A **Personal Budget Management Application** built with **Angular + Ionic + Firebase**.  
-The app is in **Romanian**, but this documentation is in English for a wider audience.
+The app is in **Romanian**, but this documentation is in English.
 
 ---
 
